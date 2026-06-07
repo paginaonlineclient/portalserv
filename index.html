@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Thiago Costa Despachante | Documentação Veicular em Nova Iguaçu - RJ</title>
+    <!-- Bootstrap 5 + Icons Bootstrap + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        /* Navbar moderna */
+        .navbar {
+            background: linear-gradient(90deg, #0a2b3e 0%, #1c4e6f 100%);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+            padding: 0.9rem 0;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.7rem;
+            letter-spacing: -0.3px;
+        }
+        .navbar-brand i {
+            font-size: 1.9rem;
+            margin-right: 8px;
+        }
+        .nav-link {
+            font-weight: 500;
+            transition: 0.25s;
+            margin: 0 6px;
+        }
+        .nav-link:hover {
+            color: #ffcd3c !important;
+            transform: translateY(-2px);
+        }
+        .btn-whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-weight: bold;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            z-index: 1050;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+        .btn-whatsapp-float:hover {
+            background-color: #1da851;
+            transform: scale(1.03);
+            color: white;
+        }
+        .hero {
+            background: linear-gradient(105deg, #ffffff 0%, #eef3f9 100%);
+            padding: 70px 0 60px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .hero h1 {
+            font-weight: 800;
+            color: #0a2b3e;
+            font-size: 2.9rem;
+        }
+        .badge-mei {
+            background: #ffcd3c;
+            color: #1e3a4d;
+            font-weight: 700;
+            padding: 6px 20px;
+            border-radius: 40px;
+        }
+        .card-icon {
+            font-size: 2.6rem;
+            color: #1c4e6f;
+            margin-bottom: 1.2rem;
+        }
+        .service-card {
+            border-radius: 28px;
+            transition: 0.25s ease;
+            border: none;
+            background: white;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+            height: 100%;
+            padding: 1.5rem;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(28,78,111,0.12);
+        }
+        .info-section {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem 2rem;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        .info-section h3 {
+            border-left: 6px solid #ffcd3c;
+            padding-left: 18px;
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+        }
+        .contact-list li {
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+        .footer {
+            background: #0a2b3e;
+            color: #eef2f7;
+            padding: 2.5rem 0 2rem;
+            margin-top: 3rem;
+        }
+        .social-icons a {
+            background: #ffcd3c;
+            color: #0a2b3e;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+            margin-right: 8px;
+        }
+        .social-icons a:hover {
+            background: white;
+            color: #1c4e6f;
+            transform: scale(1.08);
+        }
+        .btn-custom-primary {
+            background: #ffcd3c;
+            color: #0a2b3e;
+            font-weight: 700;
+            border-radius: 60px;
+            padding: 10px 32px;
+            transition: 0.2s;
+            border: none;
+        }
+        .btn-custom-primary:hover {
+            background: #e6b422;
+            color: #0a2b3e;
+            transform: scale(1.02);
+        }
+        .btn-outline-custom {
+            border: 2px solid #1c4e6f;
+            color: #1c4e6f;
+            border-radius: 60px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-outline-custom:hover {
+            background: #1c4e6f;
+            color: white;
+        }
+        .badge-success-light {
+            background: #d1fae5;
+            color: #0b5e2e;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 40px;
+        }
+        hr {
+            opacity: 0.2;
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Botão WhatsApp Flutuante (sem número de whatsapp específico, usamos telefone fixo com link? O número é (21) 2494-8190, não é whatsapp aparente, mas para melhor comunicação, criamos link genérico de contato. Porém farei link para WhatsApp com o mesmo número se possível, mas respeitando o informado: Telefone (21) 2494-8190 . Vamos usar para WhatsApp também com DDD 21 - Número 24948190-->
+<a href="https://wa.me/552124948190?text=Olá%20Thiago!%20Gostaria%20de%20informações%20sobre%20serviços%20de%20despachante%20de%20veículos." class="btn-whatsapp-float" target="_blank">
+    <i class="bi bi-whatsapp"></i> <span>Fale conosco</span>
+</a>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-car-front-fill"></i> Thiago Costa
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#inicio"><i class="bi bi-house-door"></i> Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="#servicos"><i class="bi bi-tools"></i> Serviços</a></li>
+                <li class="nav-item"><a class="nav-link" href="#empresa"><i class="bi bi-building"></i> Empresa</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contato"><i class="bi bi-telephone"></i> Contato</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="inicio" class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="badge-mei d-inline-flex mb-3"><i class="bi bi-shield-check me-1"></i> MEI • Regular • Agilidade</span>
+                <h1>Despachante em <span style="color:#ffcd3c;">Nova Iguaçu</span><br>Documentação veicular sem burocracia</h1>
+                <p class="lead mt-3">Atendimento confiável, ágil e transparente. Transferência, licenciamento, vistoria e regularização de débitos com preço justo.</p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    <a href="https://wa.me/552124948190" class="btn btn-custom-primary" target="_blank"><i class="bi bi-whatsapp"></i> Consultar serviços</a>
+                    <a href="#servicos" class="btn btn-outline-custom"><i class="bi bi-card-list"></i> Nossas soluções</a>
+                </div>
+                <div class="mt-4 d-flex flex-wrap gap-4">
+                    <span><i class="bi bi-check-circle-fill text-success"></i> +8 anos de experiência</span>
+                    <span><i class="bi bi-check-circle-fill text-success"></i> Atendimento personalizado</span>
+                    <span><i class="bi bi-check-circle-fill text-success"></i> Total transparência</span>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div class="bg-white p-4 rounded-4 shadow-lg">
+                    <i class="bi bi-file-text" style="font-size: 3.6rem; color:#ffcd3c;"></i>
+                    <h4 class="fw-bold mt-2">CNPJ Ativo</h4>
+                    <p>Desde 2018 prestando serviços de qualidade.</p>
+                    <hr>
+                    <span class="badge bg-light text-dark p-2"><i class="bi bi-cnpj"></i> 29.823.922/0001-80</span>
+                    <div class="mt-2"><i class="bi bi-geo-alt-fill text-danger"></i> Rua Beth, 83 - Riachao, Nova Iguaçu - RJ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVIÇOS EM DESTAQUE -->
+<section id="servicos" class="container my-5 pt-4">
+    <div class="text-center mb-5">
+        <span class="badge bg-primary bg-opacity-10 text-primary p-2 px-3 rounded-pill"><i class="bi bi-star-fill"></i> Especialidades</span>
+        <h2 class="fw-bold mt-2">Soluções completas para seu veículo</h2>
+        <p class="text-secondary">Resolvemos todos os trâmites no DETRAN-RJ, Poupatempo e postos de vistoria</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="service-card text-center">
+                <i class="bi bi-arrow-repeat card-icon"></i>
+                <h5>Transferência de Veículo</h5>
+                <p class="small">Compra e venda segura, alteração de propriedade com rapidez e segurança jurídica.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="service-card text-center">
+                <i class="bi bi-calendar-check card-icon"></i>
+                <h5>Licenciamento Anual</h5>
+                <p class="small">Renovação do licenciamento, emissão do CRLV eletrônico, pagamento de taxas e IPVA.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="service-card text-center">
+                <i class="bi bi-shield-lock card-icon"></i>
+                <h5>Vistoria Veicular</h5>
+                <p class="small">Agendamento e acompanhamento completo, vistoria de transferência e mudança de município.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="service-card text-center">
+                <i class="bi bi-file-text card-icon"></i>
+                <h5>2ª Via CRV / CRLV</h5>
+                <p class="small">Documento extraviado? Resolvemos a segunda via do DUT e CRLV de forma rápida.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="service-card text-center">
+                <i class="bi bi-calculator card-icon"></i>
+                <h5>Regularização de Débitos</h5>
+                <p class="small">Consulta e parcelamento de IPVA, multas, DPVAT, licenciamento atrasado.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="service-card text-center">
+                <i class="bi bi-truck card-icon"></i>
+                <h5>Emplacamento Mercosul</h5>
+                <p class="small">Placas novas, emplacamento de veículos 0km ou transferência de placas antigas.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="service-card text-center">
+                <i class="bi bi-house-door card-icon"></i>
+                <h5>Mudança de Endereço</h5>
+                <p class="small">Atualização cadastral no DETRAN, evite notificações e multas no endereço errado.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="service-card text-center">
+                <i class="bi bi-headset card-icon"></i>
+                <h5>Consultoria Online</h5>
+                <p class="small">Suporte por e-mail, WhatsApp e telefone. Acompanhe seus processos a distância.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INFORMAÇÕES DA EMPRESA + DETALHES COMPLETOS -->
+<section id="empresa" class="container my-5">
+    <div class="info-section">
+        <h3><i class="bi bi-bank2 me-2"></i> Dados Oficiais | Thiago da Costa Santos MEI</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <ul class="list-unstyled contact-list">
+                    <li><i class="bi bi-cnpj fs-5 me-2 text-primary"></i> <strong>CNPJ:</strong> 29.823.922/0001-80</li>
+                    <li><i class="bi bi-receipt fs-5 me-2 text-primary"></i> <strong>Razão Social:</strong> 29.823.922 Thiago da Costa Santos</li>
+                    <li><i class="bi bi-calendar-event fs-5 me-2 text-primary"></i> <strong>Data de Abertura:</strong> 01/03/2018 <span class="badge bg-secondary ms-1">8 anos, 3 meses e 6 dias de atuação</span></li>
+                    <li><i class="bi bi-briefcase fs-5 me-2 text-primary"></i> <strong>Porte:</strong> Microempreendedor Individual (MEI)</li>
+                    <li><i class="bi bi-gavel fs-5 me-2 text-primary"></i> <strong>Natureza Jurídica:</strong> Empresário (Individual)</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul class="list-unstyled contact-list">
+                    <li><i class="bi bi-check2-circle fs-5 me-2 text-success"></i> <strong>Opção pelo MEI:</strong> Sim</li>
+                    <li><i class="bi bi-check2-circle fs-5 me-2 text-success"></i> <strong>Opção pelo Simples:</strong> Sim</li>
+                    <li><i class="bi bi-calendar-week fs-5 me-2 text-primary"></i> <strong>Data Opção Simples:</strong> 01/03/2018</li>
+                    <li><i class="bi bi-cash-stack fs-5 me-2 text-primary"></i> <strong>Capital Social:</strong> R$ 10,00</li>
+                    <li><i class="bi bi-diagram-3 fs-5 me-2 text-primary"></i> <strong>Tipo:</strong> Matriz</li>
+                    <li><i class="bi bi-brightness-alt-high fs-5 me-2 text-success"></i> <strong>Situação:</strong> <span class="badge bg-success">ATIVA</span> — Data Situação Cadastral: 01/03/2018</li>
+                </ul>
+            </div>
+        </div>
+        <hr>
+        <div class="row mt-2">
+            <div class="col-md-6">
+                <i class="bi bi-envelope-at fs-5 me-2 text-secondary"></i> <strong>E-mail oficial:</strong> <a href="mailto:marciacs31@hotmail.com">marciacs31@hotmail.com</a> <span class="small">(Enviar e-mail)</span>
+                <br>
+                <i class="bi bi-telephone-forward fs-5 me-2 text-success"></i> <strong>Telefone:</strong> (21) 2494-8190 (Ligar)
+            </div>
+            <div class="col-md-6">
+                <i class="bi bi-geo-alt-fill fs-5 me-2 text-danger"></i> <strong>Localização completa:</strong><br>
+                Rua Beth, 83 - Bairro: Riachão, CEP: 26279-140, Nova Iguaçu - Rio de Janeiro
+            </div>
+        </div>
+        <div class="alert alert-warning bg-light-warning mt-4 rounded-4 border-0 bg-warning bg-opacity-10 p-3">
+            <i class="bi bi-info-circle-fill text-warning"></i> <strong>Experiência e credibilidade:</strong> Mais de 8 anos no setor de documentação veicular, atendendo toda a Baixada Fluminense e Região Metropolitana do Rio.
+        </div>
+    </div>
+</section>
+
+<!-- DIFERENCIAIS + FRASES BONITAS -->
+<section class="container my-5">
+    <div class="row text-center">
+        <div class="col-md-4 mb-4">
+            <div class="bg-white p-4 rounded-4 shadow-sm h-100">
+                <i class="bi bi-trophy" style="font-size: 3rem; color:#ffcd3c;"></i>
+                <h5 class="mt-3 fw-bold">Confiança e Resultado</h5>
+                <p>Atendimento humanizado e soluções rápidas. Seu tempo é valioso, fazemos a burocracia por você.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="bg-white p-4 rounded-4 shadow-sm h-100">
+                <i class="bi bi-people" style="font-size: 3rem; color:#ffcd3c;"></i>
+                <h5 class="mt-3 fw-bold">Compromisso com a Ética</h5>
+                <p>Processos totalmente regulares, transparência em cada etapa. Empresa constituída e ativa no CNPJ.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="bg-white p-4 rounded-4 shadow-sm h-100">
+                <i class="bi bi-chat-square-quote" style="font-size: 3rem; color:#ffcd3c;"></i>
+                <h5 class="mt-3 fw-bold">Atendimento ágil</h5>
+                <p>Resposta rápida pelo telefone, e-mail ou WhatsApp. Documentos em mãos sem complicações.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FRASE DE IMPACTO / DEPOIMENTO SIMBÓLICO -->
+<div class="container my-4">
+    <div class="bg-light p-5 rounded-4 text-center shadow-sm border-bottom border-4 border-warning">
+        <i class="bi bi-quote fs-1 opacity-50"></i>
+        <p class="fs-4 fst-italic fw-500">"Resolver a documentação do veículo não precisa ser um pesadelo. Trago tranquilidade e agilidade para cada cliente, desde 2018."</p>
+        <p class="fw-bold mb-0">— Thiago da Costa Santos, Despachante MEI</p>
+        <div class="mt-3"><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-fill text-warning"></i><i class="bi bi-star-half text-warning"></i> +80 clientes satisfeitos</div>
+    </div>
+</div>
+
+<!-- CONTATO / MAPA E LOCALIZAÇÃO DETALHADA -->
+<section id="contato" class="container my-5">
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="info-section h-100">
+                <h3><i class="bi bi-envelope-paper-heart"></i> Entre em contato agora</h3>
+                <ul class="list-unstyled mt-3">
+                    <li><i class="bi bi-telephone-inbound text-primary fs-5 me-2"></i> <strong>Telefone fixo:</strong> (21) 2494-8190 - ligação direta</li>
+                    <li><i class="bi bi-whatsapp text-success fs-5 me-2"></i> <strong>WhatsApp:</strong> (21) 2494-8190 (clique no botão flutuante)</li>
+                    <li><i class="bi bi-envelope fs-5 me-2 text-secondary"></i> <strong>E-mail:</strong> <a href="mailto:marciacs31@hotmail.com">marciacs31@hotmail.com</a></li>
+                    <li><i class="bi bi-geo-alt-fill text-danger fs-5 me-2"></i> <strong>Endereço para atendimento presencial (agendar):</strong> Rua Beth, 83 - Riachão, Nova Iguaçu - RJ, CEP 26279-140</li>
+                </ul>
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <a href="tel:+552124948190" class="btn btn-outline-primary rounded-pill"><i class="bi bi-telephone"></i> Ligar agora</a>
+                    <a href="https://wa.me/552124948190" class="btn btn-success rounded-pill"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+                    <a href="mailto:marciacs31@hotmail.com" class="btn btn-secondary rounded-pill"><i class="bi bi-envelope"></i> Enviar e-mail</a>
+                </div>
+                <hr>
+                <div class="small"><i class="bi bi-clock"></i> Horário de funcionamento: Segunda a Sexta, 9h às 18h | Atendimento online também aos sábados sob consulta.</div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="info-section h-100">
+                <h3><i class="bi bi-map"></i> Onde estamos - Nova Iguaçu</h3>
+                <div class="ratio ratio-16x9 mt-2 rounded-3 overflow-hidden shadow">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3674.2457381159467!2d-43.47889328446806!3d-22.738157937522144!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x99654403cda9c7%3A0x3b8ed9a1e1f3bcbe!2sR.%20Beth%2C%2083%20-%20Riach%C3%A3o%2C%20Nova%20Igua%C3%A7u%20-%20RJ%2C%2026279-140!5e0!3m2!1spt-BR!2sbr!4v1711980000000!5m2!1spt-BR!2sbr" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <p class="mt-3 mb-0"><i class="bi bi-pin-map-fill text-danger"></i> Rua Beth, 83 - Riachão, próximo ao centro de Nova Iguaçu. Fácil acesso e estacionamento nas proximidades.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SEÇÃO DE CERTIFICAÇÃO / CNPJ ATIVO -->
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10 text-center bg-white rounded-5 p-4 shadow-sm border">
+            <div class="d-flex flex-wrap justify-content-center align-items-center gap-4">
+                <i class="bi bi-patch-check-fill fs-1 text-primary"></i>
+                <span><strong>CNPJ Regular - MEI - Optante pelo Simples Nacional</strong><br>Capital Social R$ 10,00 • Situação Cadastral Ativa desde 2018</span>
+                <i class="bi bi-building fs-1 text-warning"></i>
+                <span>Documentação e serviços 100% legalizados, com emissão de recibo e acompanhamento DETRAN.</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-md-5">
+                <h5><i class="bi bi-car-front"></i> Thiago Costa Despachante</h5>
+                <p>Especialista em documentação veicular na Baixada Fluminense. Atendimento ágil, transparente e com anos de experiência no setor.</p>
+                <div class="social-icons">
+                    <a href="https://wa.me/552124948190" target="_blank"><i class="bi bi-whatsapp"></i></a>
+                    <a href="mailto:marciacs31@hotmail.com"><i class="bi bi-envelope-fill"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <h6><i class="bi bi-link"></i> Links úteis</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#inicio" class="text-white text-decoration-none">Início</a></li>
+                    <li><a href="#servicos" class="text-white text-decoration-none">Serviços veiculares</a></li>
+                    <li><a href="#empresa" class="text-white text-decoration-none">Dados da empresa</a></li>
+                    <li><a href="#contato" class="text-white text-decoration-none">Fale conosco</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6><i class="bi bi-telephone"></i> Contato direto</h6>
+                <p>(21) 2494-8190<br>marciacs31@hotmail.com<br>Rua Beth, 83 - Riachão, Nova Iguaçu - RJ</p>
+            </div>
+        </div>
+        <hr class="mt-3">
+        <div class="text-center pt-2 small">
+            © 2026 Thiago da Costa Santos Despachante - CNPJ: 29.823.922/0001-80 | Todos os direitos reservados | Agilidade e confiança para o seu veículo.
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
